@@ -1,0 +1,19 @@
+name: Run AI Agent Readiness Audit
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: result
+        uses: xsi-hq/agent-readiness-audit-action@v1
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          urls: |
+            llmstxt.org
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-readiness
+          path: agent-readiness
